@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James Peterson — Electrical Engineering</title>
+<meta name="claude:search" content="A personal engineering portfolio website for an electrical engineering student. Visitors scroll through hardware and software projects with photos, a demo video, diagrams and code, then find skills, experience and contact links. Dark, technical look with a glowing LED-matrix hero, like a lit circuit board or lab bench.">
+<meta name="description" content="Electrical Engineering student at Boston University. Embedded systems, FPGA design and C++ projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise, an engineer's lab notebook made public
+   IDEA: the page behaves like a powered-up board: dark substrate, lit LEDs, traced signals
+   PICTURE: a live 6x4 LED matrix with falling tiles (from PianoPlay) in the hero
+   COLOUR and TYPE: graphite ground, cool white ink, LCD-backlight cyan accent, copper support; Inter Tight + Inter, JetBrains Mono only for code
+   LAYOUT: full-width bands, project case studies with media beside the write-up, stacked on phones */
+:root{color-scheme:dark;--bg:#0c0f11;--bg2:#12171a;--panel:#161c20;--line:#243038;--ink:#e6ebee;--mut:#97a4ad;--acc:#4fd3ff;--cu:#d9874f;--ok:#58e0a0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.015em}
+h3{font-size:22px;font-weight:600}
+a{color:var(--acc)}p{margin:0 0 1em}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+pre{overflow-x:auto;margin:0}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(12,15,17,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);max-width:none}
+nav .me{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;color:var(--ink);text-decoration:none;font-size:17px;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav .links a{color:var(--mut);text-decoration:none;font-size:14.5px;padding:10px 10px;border-radius:8px;white-space:nowrap}
+nav .links a:hover{color:var(--ink);background:var(--panel)}
+nav .links a.cv{color:var(--bg);background:var(--acc);font-weight:600}
+@media(max-width:640px){nav .links a:not(.cv){display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="me" href="#top">James Peterson</a>
+  <div class="links">
+    <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    <a class="cv" href="James_Peterson_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{position:relative;background:radial-gradient(1200px 600px at 78% 40%,rgba(79,211,255,.10),transparent 60%),var(--bg);border-bottom:1px solid var(--line);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center;min-height:min(78vh,700px)}
+.hero h1{font-size:clamp(42px,6.4vw,76px);font-weight:700;letter-spacing:-.025em;margin-bottom:22px}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:34em;margin-bottom:28px}
+.hero .lede b{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel);transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.btn.pri{background:var(--acc);color:#05202b;border-color:var(--acc)}
+.btn svg{width:18px;height:18px;flex:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px;color:var(--mut);font-size:14.5px}
+.facts b{color:var(--ink);font-weight:600}
+.board{position:relative;aspect-ratio:4/5;max-height:560px;margin-left:auto;width:100%;background:linear-gradient(160deg,#1a2126,#0f1417);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);padding:8% 10%}
+.board svg{width:100%;height:100%;overflow:visible}
+.board .lcd{position:absolute;left:10%;right:10%;bottom:5.5%;height:11%;background:#0b3550;border-radius:6px;box-shadow:inset 0 0 18px rgba(79,211,255,.35);display:flex;align-items:center;justify-content:center;font:500 clamp(11px,1.3vw,15px)/1.2 "JetBrains Mono",monospace;color:#bff0ff;letter-spacing:.04em}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.board{max-width:380px;margin:0 auto}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>I build the hardware and the code that runs it.</h1>
+    <p class="lede">I'm <b>James Peterson</b>, an Electrical Engineering student at <b>Boston University</b>. I work across embedded systems, digital logic on FPGAs, and C++ software, from soldering the circuit to shipping the pull request.</p>
+    <div class="btns">
+      <a class="btn pri" href="#projects">See my projects</a>
+      <a class="btn" href="James_Peterson_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 18h4"/></svg>Resume (PDF)</a>
+      <a class="btn" href="https://github.com/jamespiv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+    </div>
+    <div class="facts"><span><b>B.S. Electrical Engineering</b> · May 2029</span><span><b>3.94</b> GPA</span><span><b>Dean's List</b> ×2</span></div>
+  </div>
+  <div class="board" aria-label="Animated LED matrix: colored tiles falling down four columns, like the PianoPlay game">
+    <svg id="matrix" viewBox="0 0 400 520" role="img"></svg>
+    <div class="lcd" id="lcd">Correct: 0/0</div>
+  </div>
+</div></header>
+
+<style>
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(32px,4vw,56px)}
+.sec-head p{color:var(--mut);max-width:36em;margin:0}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.tag{display:inline-block;font-size:13px;color:var(--mut);margin-bottom:12px}
+.tag b{color:var(--cu);font-weight:600}
+.proj h3{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
+.proj .sum{font-size:17px;color:#cdd5da}
+.role{border-left:2px solid var(--acc);padding:2px 0 2px 16px;margin:20px 0;color:var(--ink)}
+.role span{display:block;font-size:13px;color:var(--acc);font-weight:600;margin-bottom:4px}
+ul.pts{margin:0 0 18px;padding-left:20px;color:#cdd5da}ul.pts li{margin:6px 0}ul.pts li::marker{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:#c4cdd3;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:22px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;white-space:nowrap;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(20px,2vw,26px);font-weight:700;color:var(--ink);line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+.media{display:grid;gap:12px;align-content:start}
+.media figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.media figcaption{font-size:13px;color:var(--mut);padding:10px 14px}
+.media img{width:100%;height:100%;object-fit:cover}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo img{aspect-ratio:3/4}
+.vid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px}
+.vid>figure{display:flex;flex-direction:column}.vid video{width:100%;flex:1;min-height:0;height:100%;object-fit:cover;background:#000}.vid .col img{aspect-ratio:1/1}
+.vid .col{display:grid;gap:12px;grid-template-rows:1fr 1fr}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+@media(max-width:860px){.proj{grid-template-columns:1fr}.proj .media{order:-1}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <div class="sec-head"><h2>Projects</h2><p>Course and team builds from my first three semesters at BU, each with the part I owned.</p></div>
+
+  <!-- PianoPlay -->
+  <article class="proj" id="pianoplay">
+    <div>
+      <span class="tag"><b>Embedded systems</b> · EK210 Engineering Design · Fall 2026 · Team of 4</span>
+      <h3>PianoPlay: laptop-style rhythm game</h3>
+      <p class="sum">A desktop piano-tile game built on an Arduino Mega. Colored LED "tiles" fall down a 6×4 matrix in the lid while a buzzer plays the song, and the player answers each note with four buttons or by holding a hand in the air over a time-of-flight sensor. A servo on the hinge opens the lid at the press of a button.</p>
+      <div class="role"><span>My role</span>Led the electronics: designed the multiplexed LED matrix, and wired the sensor inputs, buzzer, I2C LCD scoring display and servo motors.</div>
+      <div class="stats">
+        <div class="stat"><b>24 → 10</b><span>LEDs driven from 10 pins</span></div>
+        <div class="stat"><b>117°</b><span>lid opening in under 2 s</span></div>
+        <div class="stat"><b>&lt;5 ms</b><span>haptic response to a miss</span></div>
+        <div class="stat"><b>$149</b><span>spent of a $200 budget</span></div>
+      </div>
+      <ul class="pts">
+        <li><b>Multiplexed matrix:</b> each row's cathodes share a 2N2222 transistor and each column shares a 220 Ω resistor; the code scans one row every 2 ms so the board looks steady.</li>
+        <li><b>Two input modes at once:</b> debounced pushbuttons (20 ms) plus an "Air Piano" that maps four distance zones from a ToF sensor to the four colors.</li>
+        <li><b>Power and torque:</b> sized a DS3218 servo at 7.9× the 2.9 kg·cm needed to hold the 300 g lid, and moved it to its own 9 V supply when USB couldn't carry it.</li>
+        <li><b>Tested, then swapped parts:</b> measured a Type 130 motor at 6,790 RPM against a 12,000 RPM target and replaced it with a rated vibration motor.</li>
+      </ul>
+      <div class="chips"><span class="chip">Arduino Mega 2560</span><span class="chip">C++</span><span class="chip">I2C</span><span class="chip">VL53L5CX ToF</span><span class="chip">TinkerCAD</span><span class="chip">Onshape</span><span class="chip">3D printing</span><span class="chip">Soldering</span></div>
+    </div>
+    <div class="media">
+      <div class="vid">
+        <figure><video controls playsinline preload="metadata" poster="img/demo-poster.jpg"><source src="pianoplay-demo.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption>Demo: a full song, start to score</figcaption></figure>
+        <div class="col">
+          <figure><img src="img/piano-hero.jpg" alt="PianoPlay with the lid open, LCD lit and green and orange LEDs glowing in the matrix" loading="lazy"></figure>
+          <figure><img src="img/piano-play.jpg" alt="Finished PianoPlay build on a lab bench with the four colored buttons on the base" loading="lazy"></figure>
+        </div>
+      </div>
+      <figure><img src="img/piano-schematic.jpg" alt="TinkerCAD wiring diagram of the LED matrix, buttons, buzzer, servo and LCD" loading="lazy"><figcaption>Circuit prototyped in TinkerCAD before the Mega build</figcaption></figure>
+    </div>
+  </article>
+
+  <!-- Battleship -->
+  <style>
+  .arch{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .arch svg{width:100%;height:auto;display:block}
+  .arch text{font-family:Inter,sans-serif;font-size:13px;fill:var(--ink)}
+  .arch .s{fill:var(--mut);font-size:11.5px}
+  .term{background:#080b0d;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .term .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .term .bar i{width:10px;height:10px;border-radius:50%;background:#2b363d}
+  .term pre{padding:14px 16px;color:#b8c4cb;line-height:1.7}
+  .term .c{color:var(--acc)}.term .s{color:var(--ok)}.term .k{color:var(--cu)}.term .m{color:#5f6d75}
+  </style>
+  <article class="proj" id="battleship">
+    <div>
+      <span class="tag"><b>Software</b> · EC327 Software Engineering · Nov 2026–present · Team of 5</span>
+      <h3>Autonomous Battleship Bot</h3>
+      <p class="sum">A C++ bot that places its own fleet, picks its shots and plays full games of Battleship against the course staff's bot over the network. The engine talks to opponents and storage only through interfaces, so the strategy, opponent and save location can each be swapped by changing one line in <code>main</code>.</p>
+      <div class="role"><span>My role</span>I own two of the system's network modules: <b>RemoteMatch</b>, a TCP client that plays live matches against the course server, and <b>CloudStore</b>, which saves and loads games through a REST API.</div>
+      <ul class="pts">
+        <li>Implemented the client side of a line-based protocol: <code>HELLO</code>, <code>PLACE</code>, <code>READY</code>, <code>FIRE</code>, parsing <code>YOUR_TURN</code>, <code>RESULT</code>, <code>INCOMING</code> and <code>GAMEOVER</code>.</li>
+        <li>Built CloudStore as one implementation of a generic <code>Store&lt;T&gt;</code> interface, alongside in-memory and local-file stores.</li>
+        <li>Work in a team GitHub flow: peer-reviewed pull requests, GoogleTest unit tests run by GitHub Actions CI on every PR, and a Kanban board. I also help teammates on the engine, tests and UI.</li>
+      </ul>
+      <div class="chips"><span class="chip">C++</span><span class="chip">CMake</span><span class="chip">TCP sockets</span><span class="chip">REST API</span><span class="chip">GoogleTest</span><span class="chip">GitHub Actions</span></div>
+      <div class="links"><a class="btn" href="https://github.com/jamespiv/Battleship-Bot" target="_blank" rel="noopener">View the repo on GitHub →</a></div>
+    </div>
+    <div class="media">
+      <div class="arch" aria-label="Architecture: the engine uses a Match interface, implemented by PracticeMatch and RemoteMatch, and a Store interface, implemented by memory, file and CloudStore">
+        <svg viewBox="0 0 520 300">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6c75"/></marker></defs>
+          <g stroke="#5d6c75" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+            <path d="M200 58 C150 80 120 90 110 112"/><path d="M320 58 C370 80 400 90 410 112"/>
+            <path d="M88 160 L60 196"/><path d="M132 160 L160 196"/>
+            <path d="M380 160 L350 196"/><path d="M410 160 L410 196"/><path d="M440 160 L470 196"/>
+            <path d="M160 238 L160 262" stroke="#4fd3ff" stroke-dasharray="4 4"/><path d="M470 238 L470 262" stroke="#4fd3ff" stroke-dasharray="4 4"/>
+          </g>
+          <rect x="190" y="14" width="140" height="44" rx="10" fill="#1d262b" stroke="#34424b"/><text x="260" y="34" text-anchor="middle" font-weight="600">Game engine</text><text x="260" y="50" text-anchor="middle" class="s">placement · targeting</text>
+          <rect x="50" y="114" width="120" height="46" rx="10" fill="#1d262b" stroke="#34424b"/><text x="110" y="135" text-anchor="middle" font-weight="600">Match</text><text x="110" y="151" text-anchor="middle" class="s">opponent interface</text>
+          <rect x="350" y="114" width="120" height="46" rx="10" fill="#1d262b" stroke="#34424b"/><text x="410" y="135" text-anchor="middle" font-weight="600">Store&lt;T&gt;</text><text x="410" y="151" text-anchor="middle" class="s">results interface</text>
+          <rect x="6" y="198" width="104" height="40" rx="9" fill="#151b1f" stroke="#2c373e"/><text x="58" y="223" text-anchor="middle">PracticeMatch</text>
+          <rect x="112" y="198" width="98" height="40" rx="9" fill="rgba(79,211,255,.12)" stroke="#4fd3ff"/><text x="161" y="223" text-anchor="middle" font-weight="600" style="fill:#bff0ff">RemoteMatch</text>
+          <rect x="306" y="198" width="66" height="40" rx="9" fill="#151b1f" stroke="#2c373e"/><text x="339" y="223" text-anchor="middle">Memory</text>
+          <rect x="378" y="198" width="54" height="40" rx="9" fill="#151b1f" stroke="#2c373e"/><text x="405" y="223" text-anchor="middle">File</text>
+          <rect x="438" y="198" width="78" height="40" rx="9" fill="rgba(79,211,255,.12)" stroke="#4fd3ff"/><text x="477" y="223" text-anchor="middle" font-weight="600" style="fill:#bff0ff">CloudStore</text>
+          <text x="161" y="282" text-anchor="middle" class="s">TCP → staff server</text><text x="514" y="282" text-anchor="end" class="s">HTTPS → REST API</text>
+        </svg>
+        <p style="font-size:13px;color:var(--mut);margin:10px 0 0">Highlighted: the modules I'm building.</p>
+      </div>
+      <div class="term" aria-label="Example protocol exchange">
+        <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="m"># RemoteMatch ⇄ course server (line protocol)</span>
+<span class="c">→</span> HELLO cbussbuss
+<span class="k">←</span> CONFIG 10
+<span class="c">→</span> PLACE 0 0 5 H
+<span class="c">→</span> READY
+<span class="k">←</span> YOUR_TURN
+<span class="c">→</span> FIRE 3 4
+<span class="k">←</span> RESULT 3 4 <span class="s">HIT</span>
+<span class="k">←</span> INCOMING 7 2 MISS
+<span class="m">  …</span>
+<span class="k">←</span> GAMEOVER <span class="s">WIN</span></pre>
+      </div>
+      <p style="font-size:12.5px;color:var(--mut);margin:0">Exchange shown is illustrative; message names are from the course protocol.</p>
+    </div>
+  </article>
+
+  <!-- FPGA -->
+  <style>
+  .fsm{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .fsm svg{width:100%;height:auto;display:block}
+  .fsm text{font-family:Inter,sans-serif;font-size:12px;fill:var(--ink)}
+  .fsm .e{fill:var(--mut);font-size:10.5px}
+  .code{background:#080b0d;border:1px solid var(--line);border-radius:14px}
+  .code .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+  .code button{font:500 12.5px Inter;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;min-height:32px;padding:0 12px;cursor:pointer}
+  .code pre{padding:14px 16px;color:#b8c4cb;line-height:1.65}
+  .code .k{color:var(--cu)}.code .m{color:#5f6d75}
+  </style>
+  <article class="proj" id="fpga">
+    <div>
+      <span class="tag"><b>Digital logic</b> · EC311 Logic Design · Fall 2026 · Nexys A7 FPGA</span>
+      <h3>FPGA labs: ALUs, adders and a combination lock</h3>
+      <p class="sum">A series of Verilog designs synthesized in Vivado and run on a Nexys A7 board, each verified with my own testbenches before it went to hardware.</p>
+      <ul class="pts">
+        <li><b>4-bit ALU with 7-segment display:</b> addition, subtraction, XOR and AND, built up from half adders, full adders and a ripple-carry adder, with a mux selecting the operation.</li>
+        <li><b>Carry-lookahead upgrade:</b> replaced the ripple chain with generate/propagate logic so every carry is computed in parallel, plus an instruction decoder that time-multiplexes four 7-segment digits at ~95 Hz.</li>
+        <li><b>Combination lock FSM:</b> a 7-state Moore machine that unlocks on the right 3-digit code. Button inputs go through a two-flop synchronizer, a counter debouncer and an edge detector, so each press counts once.</li>
+      </ul>
+      <div class="chips"><span class="chip">Verilog</span><span class="chip">Vivado</span><span class="chip">Nexys A7</span><span class="chip">Testbenches</span><span class="chip">FSM design</span><span class="chip">XDC constraints</span></div>
+    </div>
+    <div class="media">
+      <div class="fsm" aria-label="State diagram of the combination lock: WAIT to PASS1 to PASS2 to UNLOCKED on correct digits; wrong digits go to WRONG1, WRONG2 and FAIL">
+        <svg viewBox="0 0 520 250">
+          <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7a83"/></marker></defs>
+          <g stroke="#6b7a83" stroke-width="1.4" fill="none" marker-end="url(#a2)">
+            <path d="M88 60 H152"/><path d="M218 60 H282"/><path d="M348 60 H412"/>
+            <path d="M55 88 V152"/><path d="M185 88 L120 160"/><path d="M315 88 L250 160"/>
+            <path d="M88 180 H152"/><path d="M218 180 H282"/>
+            <path d="M315 208 C315 245 55 245 55 210"/>
+            <path d="M445 30 C445 0 55 0 55 30"/>
+          </g>
+          <g font-weight="600" text-anchor="middle">
+            <circle cx="55" cy="60" r="30" fill="#1d262b" stroke="#4fd3ff"/><text x="55" y="64">WAIT</text>
+            <circle cx="185" cy="60" r="30" fill="#1d262b" stroke="#34424b"/><text x="185" y="64">PASS1</text>
+            <circle cx="315" cy="60" r="30" fill="#1d262b" stroke="#34424b"/><text x="315" y="64">PASS2</text>
+            <circle cx="445" cy="60" r="30" fill="rgba(88,224,160,.14)" stroke="#58e0a0"/><text x="445" y="60" style="font-size:10.5px">UN-</text><text x="445" y="72" style="font-size:10.5px">LOCKED</text>
+            <circle cx="55" cy="180" r="30" fill="#1d262b" stroke="#34424b"/><text x="55" y="184">WRONG1</text>
+            <circle cx="185" cy="180" r="30" fill="#1d262b" stroke="#34424b"/><text x="185" y="184">WRONG2</text>
+            <circle cx="315" cy="180" r="30" fill="rgba(217,135,79,.14)" stroke="#d9874f"/><text x="315" y="184">FAIL</text>
+          </g>
+          <g class="e" text-anchor="middle">
+            <text x="120" y="52">digit ✓</text><text x="250" y="52">digit ✓</text><text x="380" y="52">digit ✓</text>
+            <text x="34" y="124">✗</text><text x="140" y="118">✗</text><text x="270" y="118">✗</text>
+            <text x="120" y="172">enter</text><text x="250" y="172">enter</text>
+            <text x="185" y="240">auto-reset</text><text x="250" y="12">lock</text>
+          </g>
+        </svg>
+        <p style="font-size:13px;color:var(--mut);margin:8px 0 0">A wrong digit never reveals itself early: the lock still waits for all three entries before failing.</p>
+      </div>
+      <div class="code">
+        <div class="hd"><span>cla_adder_4bit.v</span><button type="button" id="copyBtn">Copy</button></div>
+<pre id="claCode"><span class="m">// generate / propagate for each bit</span>
+<span class="k">wire</span> [3:0] g = a &amp; b;
+<span class="k">wire</span> [3:0] p = a ^ b;
+
+<span class="m">// every carry computed in parallel</span>
+<span class="k">assign</span> c[1] = g[0] | (p[0] &amp; c[0]);
+<span class="k">assign</span> c[2] = g[1] | (p[1] &amp; g[0]) | (p[1] &amp; p[0] &amp; c[0]);
+<span class="k">assign</span> c[3] = g[2] | (p[2] &amp; g[1]) | (p[2] &amp; p[1] &amp; g[0])
+            | (p[2] &amp; p[1] &amp; p[0] &amp; c[0]);
+
+<span class="k">assign</span> sum   = p ^ c[3:0];
+<span class="k">assign</span> c_out = c[4];</pre>
+      </div>
+    </div>
+  </article>
+
+  <!-- Temperature monitor -->
+  <article class="proj" id="thermo">
+    <div>
+      <span class="tag"><b>Hardware build</b> · EK131 Intro to Engineering · Fall 2025 · Solo</span>
+      <h3>Room Temperature Monitor</h3>
+      <p class="sum">A self-contained, battery-powered monitor that reads a TMP36 sensor, shows the temperature on an LCD, and flashes an LED and sounds an alarm when the room leaves a 70–75 °F comfort range. I took it from hand sketches to a finished device on my own.</p>
+      <ul class="pts">
+        <li><b>Full design cycle:</b> orthographic sketches, CAD in Onshape, 3D-printed ABS enclosure and lid, then soldered and assembled the electronics inside.</li>
+        <li><b>Built to last:</b> wires soldered to right-angle headers and directly to the LCD, heat-shrink on every exposed joint, color-coded power and data lines.</li>
+        <li><b>Measured, not guessed:</b> sized LED resistors with KVL (13.6 mA red, 3 mA green) and measured a 72 mA total draw with a DMM, about 6.9 hours on a 9 V battery.</li>
+      </ul>
+      <div class="chips"><span class="chip">Arduino Uno</span><span class="chip">TMP36</span><span class="chip">I2C LCD</span><span class="chip">Onshape</span><span class="chip">3D printing</span><span class="chip">Soldering</span><span class="chip">DMM testing</span></div>
+    </div>
+    <div class="media">
+      <div class="duo">
+        <figure><img src="img/temp-hero.jpg" alt="Finished temperature monitor in a black 3D-printed case with the blue LCD lit" loading="lazy"></figure>
+        <figure><img src="img/temp-open.jpg" alt="Monitor with the lid lifted, showing the soldered Arduino wiring inside" loading="lazy"></figure>
+      </div>
+      <figure><img src="img/temp-schematic.jpg" alt="TinkerCAD wiring diagram with Arduino, TMP36, LEDs, buzzer, switch, 9 V battery and LCD" loading="lazy"><figcaption>Wiring diagram (TinkerCAD)</figcaption></figure>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.sk h3{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sk h3 i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.sk .chips{margin:0}
+.course{margin-top:22px;color:var(--mut);font-size:15px}
+.course b{color:var(--ink);font-weight:600}
+</style>
+<section class="band alt" id="skills"><div class="wrap">
+  <div class="sec-head"><h2>Skills</h2><p>Tools I've used on the projects above, not just in class.</p></div>
+  <div class="skills">
+    <div class="sk"><h3><i></i>Languages</h3><div class="chips"><span class="chip">C / C++</span><span class="chip">Verilog</span><span class="chip">Python</span><span class="chip">MATLAB</span><span class="chip">Arduino (C/C++)</span></div></div>
+    <div class="sk"><h3><i style="background:var(--cu);box-shadow:0 0 10px var(--cu)"></i>Hardware</h3><div class="chips"><span class="chip">FPGA (Vivado)</span><span class="chip">Arduino Uno / Mega</span><span class="chip">ESP32</span><span class="chip">Soldering</span><span class="chip">3D printing</span><span class="chip">Circuit analysis</span></div></div>
+    <div class="sk"><h3><i style="background:var(--ok);box-shadow:0 0 10px var(--ok)"></i>Software and tools</h3><div class="chips"><span class="chip">Git / GitHub</span><span class="chip">GitHub Actions</span><span class="chip">CMake</span><span class="chip">Onshape CAD</span><span class="chip">VS Code</span><span class="chip">NumPy · pandas · Matplotlib</span></div></div>
+  </div>
+  <p class="course"><b>Relevant coursework:</b> Computer Logic Design (EC311), Software Engineering (EC327), Electric Circuits (EK307), Engineering Design (EK210), Mechanics (EK301), Data Science for Engineers (EK381)</p>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.job .when{font-size:13px;color:var(--mut);margin-bottom:8px}
+.job h3{font-size:19px;margin-bottom:4px}
+.job .org{color:var(--acc);font-size:15px;margin-bottom:12px}
+.job p{color:#cdd5da;font-size:15.5px;margin:0}
+</style>
+<section class="band" id="experience"><div class="wrap">
+  <div class="sec-head"><h2>Experience and activities</h2></div>
+  <div class="tl">
+    <div class="job"><div class="when">Oct 2026 – present</div><h3>Avionics subteam</h3><div class="org">Boston UAV (BUAV)</div><p>Helped build a working single-propeller 12 V UAV prototype. Designed the airframe shape and component layout, and wired the motor, battery and servos.</p></div>
+    <div class="job"><div class="when">Jul 2023 – Aug 2025</div><h3>Senior Tutor / Tutor Manager</h3><div class="org">The Tutoring Center · Oro Valley, AZ</div><p>Tutored students ages 6–20 in AP, SAT/ACT and college math and physics, from Calculus I–III and Differential Equations to Linear Algebra and E&amp;M. Trained new tutors and managed scheduling.</p></div>
+    <div class="job"><div class="when">Sep 2025 – present</div><h3>Member</h3><div class="org">Society of Hispanic Professional Engineers</div><p>Member of BU's chapter of SHPE, the national society supporting Hispanic engineers in STEM.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{margin-bottom:14px}
+.contact p{color:var(--mut);font-size:17px;max-width:30em}
+.cl{display:grid;gap:10px}
+.cl a{display:flex;align-items:center;gap:14px;padding:16px 18px;min-height:60px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;transition:border-color .2s}
+.cl a:hover{border-color:var(--acc)}
+.cl small{display:block;color:var(--mut);font-size:13px}
+.cl span{overflow-wrap:anywhere}
+.cl svg{width:22px;height:22px;flex:none;color:var(--acc)}
+footer{padding:28px max(5vw,18px);color:var(--mut);font-size:13.5px;text-align:center;border-top:1px solid var(--line)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's talk.</h2>
+    <p>I'm looking for a <b style="color:var(--ink)">summer 2027 internship or research position</b> in electrical or computer engineering, especially embedded systems, digital design or hardware–software work.</p>
+  </div>
+  <div class="cl">
+    <a href="mailto:jamespiv@bu.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Email</small>jamespiv@bu.edu</span></a>
+    <a href="https://www.linkedin.com/in/james-peterson" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg><span><small>LinkedIn</small>linkedin.com/in/james-peterson</span></a>
+    <a href="https://github.com/jamespiv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span><small>GitHub</small>github.com/jamespiv</span></a>
+    <a href="James_Peterson_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 18h4"/></svg><span><small>Resume</small>James_Peterson_Resume.pdf</span></a>
+  </div>
+</div></section>
+<footer>© 2026 James Peterson · Boston, MA</footer>
+
+<script>
+{
+  // Hero LED matrix: tiles fall down 4 colored columns, like PianoPlay
+  const svg = document.getElementById('matrix'), lcd = document.getElementById('lcd');
+  const cols = ['#ff4d4d','#ffb23f','#4fe08a','#4fa8ff'], R = 6, C = 4;
+  const x0 = 70, dx = 87, y0 = 40, dy = 64;
+  let s = '<defs>';
+  cols.forEach((c,i)=>{ s += `<radialGradient id="g${i}"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`; });
+  s += '</defs>';
+  for (let c = 0; c < C; c++) s += `<line x1="${x0+c*dx}" y1="${y0-20}" x2="${x0+c*dx}" y2="${y0+(R-1)*dy+20}" stroke="#1f292f" stroke-width="2"/>`;
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    const x = x0+c*dx, y = y0+r*dy;
+    s += `<circle id="h${r}_${c}" cx="${x}" cy="${y}" r="30" fill="url(#g${c})" opacity="0"/>`;
+    s += `<circle id="l${r}_${c}" cx="${x}" cy="${y}" r="12" fill="#222c32" stroke="#2f3b42" stroke-width="2"/>`;
+  }
+  svg.innerHTML = s;
+  const song = [0,1,2,1,0,1,2,3,2,1,3,2,0,2,1,3,0,1,2,3];
+  let grid = Array(R).fill(-1), i = 0, ok = 0, tot = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function paint(){
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const on = grid[r] === c;
+      document.getElementById('l'+r+'_'+c).setAttribute('fill', on ? cols[c] : '#222c32');
+      document.getElementById('h'+r+'_'+c).setAttribute('opacity', on ? (r === R-1 ? 1 : .75) : 0);
+    }
+  }
+  function step(){
+    if (grid[R-1] >= 0) { tot++; if (Math.random() < .88) ok++; lcd.textContent = `Correct: ${ok}/${tot}`; }
+    grid.pop(); grid.unshift(i % 3 === 2 ? -1 : song[i % song.length]); i++;
+    if (tot >= 40) { ok = 0; tot = 0; }
+    paint();
+  }
+  if (reduce) { grid = [1,-1,2,0,-1,3]; paint(); lcd.textContent = 'Correct: 17/18'; }
+  else { step(); setInterval(step, 520); }
+
+  const btn = document.getElementById('copyBtn');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('claCode').textContent); btn.textContent = 'Copied'; }
+    catch (e) { btn.textContent = 'Select to copy'; }
+    setTimeout(()=>{ btn.textContent = 'Copy'; }, 1600);
+  });
+}
+</script>
+</body>
+</html>
